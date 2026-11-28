@@ -16,9 +16,9 @@ export default function HomePage() {
         <Hero />
         <Offers />
         <BestSellers />
-        <Reviews />
         <MenuSection />
         <About />
+        <Reviews />
         <Location />
       </main>
       <Footer />
