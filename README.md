@@ -1,20 +1,36 @@
-# BurgerBari
+# BurgerBari 🍔
 
-BurgerBari is a Next.js restaurant storefront with a categorized menu, a browser-local cart, and a demo checkout.
+A modern, responsive burger restaurant website built to showcase a clean menu experience, promotional offers, and a simple shopping cart.
 
-## Run locally
+### 🌐 Live Demo
+[Visit BurgerBari](https://burger-bari.vercel.app/)
 
-Use Node.js 20.9 or later.
+### ✨ Features
+- Responsive design for desktop and mobile
+- Interactive menu with category filters
+- Promotional offers with category-specific navigation
+- Shopping cart with quantity controls
+- Demo checkout experience
+- Restaurant information and customer reviews
 
-1. Run `npm ci`.
-2. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
+### 🛠️ Built With
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Lucide Icons
 
-The storefront runs without PostgreSQL. Set `DATABASE_URL` in an ignored `.env.local` file to enable the PostgreSQL check at `/api/health`. The endpoint returns HTTP 503 when the URL is unset.
+### 🚀 Getting Started
 
-## Verify
+```bash
+git clone https://github.com/ayonitis/burger-bari.git
+cd burger-bari
+npm install
+npm run dev
+```
 
-Run `npm run lint`, `npm run typecheck`, and `npm run build`.
+Open [http://localhost:3000](http://localhost:3000) to view the website locally.
 
-## Demo content
+---
 
-The checkout simulates an order locally. The business details, social links, prices, delivery fee, and promotions are sample content. Update the menu in `src/data/menu.ts` and business information in `src/data/site.ts`. Food imagery is AI-generated.
+*BurgerBari is a frontend demo project. Menu items, prices, offers, reviews, and restaurant details are illustrative and can be customized.*
