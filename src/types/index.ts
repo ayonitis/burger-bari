@@ -5,6 +5,8 @@ export type CategoryId =
   | "sides"
   | "drinks";
 
+export type MenuFilter = CategoryId | "all" | "burgers";
+
 export interface Category {
   id: CategoryId;
   label: string;
@@ -49,6 +51,7 @@ export interface Offer {
   image: ProductImage;
   ctaLabel: string;
   ctaHref: string;
+  menuFilter: MenuFilter;
 }
 
 export interface NavLink {

@@ -43,6 +43,7 @@ function OfferBanner({ offer, featured }: { offer: Offer; featured: boolean }) {
         <p className="mt-2 max-w-md text-sm text-ink/80">{offer.description}</p>
         <a
           href={offer.ctaHref}
+          data-menu-filter={offer.menuFilter}
           className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold uppercase tracking-wide text-gold transition-colors hover:text-ink"
         >
           {offer.ctaLabel} <ArrowRightIcon width={16} height={16} />

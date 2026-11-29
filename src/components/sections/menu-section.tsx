@@ -1,32 +1,65 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProductCard } from "@/components/menu/product-card";
 import { CATEGORIES, PRODUCTS } from "@/data/menu";
-import type { CategoryId } from "@/types";
+import type { MenuFilter } from "@/types";
 
-type Filter = CategoryId | "all";
+const tabs: readonly { id: MenuFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "burgers", label: "Burgers" },
+  ...CATEGORIES,
+];
+
+const productsByFilter = new Map(
+  tabs.map(({ id }) => [
+    id,
+    id === "all"
+      ? PRODUCTS
+      : PRODUCTS.filter(({ category }) =>
+          id === "burgers"
+            ? category === "beef-burgers" || category === "chicken-burgers"
+            : category === id,
+        ),
+  ]),
+);
 
 export function MenuSection() {
-  const [active, setActive] = useState<Filter>("all");
+  const [active, setActive] = useState<MenuFilter>("all");
+  const categoryRow = useRef<HTMLDivElement>(null);
+  const visible = productsByFilter.get(active) ?? PRODUCTS;
+  const activeLabel =
+    active === "all" ? "all categories" : tabs.find(({ id }) => id === active)?.label;
 
-  const counts = useMemo(() => {
-    const map = new Map<Filter, number>([["all", PRODUCTS.length]]);
-    for (const category of CATEGORIES) {
-      map.set(category.id, PRODUCTS.filter((p) => p.category === category.id).length);
+  useEffect(() => {
+    function selectOfferFilter(event: MouseEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      if (!(event.target instanceof Element)) return;
+
+      const filter = event.target.closest("a[data-menu-filter]")?.getAttribute("data-menu-filter");
+      const tab = tabs.find(({ id }) => id === filter);
+      if (tab) setActive(tab.id);
     }
-    return map;
+
+    document.addEventListener("click", selectOfferFilter);
+    return () => document.removeEventListener("click", selectOfferFilter);
   }, []);
 
-  const visible = useMemo(
-    () => (active === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === active)),
-    [active],
-  );
+  useEffect(() => {
+    const row = categoryRow.current;
+    const selected = row?.querySelector('[aria-pressed="true"]');
+    if (!row || !selected) return;
 
-  const activeLabel =
-    active === "all" ? "all categories" : (CATEGORIES.find((c) => c.id === active)?.label ?? active);
-
-  const tabs: { id: Filter; label: string }[] = [{ id: "all", label: "All" }, ...CATEGORIES];
+    const rowBounds = row.getBoundingClientRect();
+    const tabBounds = selected.getBoundingClientRect();
+    if (tabBounds.left < rowBounds.left) {
+      row.scrollLeft += tabBounds.left - rowBounds.left;
+    } else if (tabBounds.right > rowBounds.right) {
+      row.scrollLeft += tabBounds.right - rowBounds.right;
+    }
+  }, [active]);
 
   return (
     <section id="menu" className="py-14 sm:py-20">
@@ -37,6 +70,7 @@ export function MenuSection() {
         </div>
 
         <div
+          ref={categoryRow}
           role="group"
           aria-label="Menu categories"
           className="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
@@ -60,7 +94,7 @@ export function MenuSection() {
                   className={`text-xs tabular-nums ${isActive ? "text-bg/70" : "text-muted"}`}
                   aria-hidden="true"
                 >
-                  {counts.get(tab.id) ?? 0}
+                  {productsByFilter.get(tab.id)?.length ?? 0}
                 </span>
               </button>
             );

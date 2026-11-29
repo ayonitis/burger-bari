@@ -38,6 +38,7 @@ export const OFFERS: readonly Offer[] = [
     },
     ctaLabel: "See combos",
     ctaHref: "#menu",
+    menuFilter: "combos",
   },
   {
     id: "offer-double-trouble",
@@ -51,6 +52,7 @@ export const OFFERS: readonly Offer[] = [
     },
     ctaLabel: "Order burgers",
     ctaHref: "#menu",
+    menuFilter: "burgers",
   },
   {
     id: "offer-shake-upgrade",
@@ -64,6 +66,7 @@ export const OFFERS: readonly Offer[] = [
     },
     ctaLabel: "View drinks",
     ctaHref: "#menu",
+    menuFilter: "drinks",
   },
 ];
 
